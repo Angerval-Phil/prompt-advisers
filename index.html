@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Advisers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Cursor glow effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <nav>
+        <span class="wordmark">Prompt Advisers</span>
+        <a href="#contact" class="nav-link"><span>Get in touch</span></a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>We help companies<br><span class="highlight">spank</span> with AI.</h1>
+        </section>
+
+        <section class="bento">
+            <div class="bento-card card-1 gray-light" data-label="What we do">
+                <p class="card-text">Strategy, implementation, and training for organizations ready to work differently.</p>
+            </div>
+
+            <div class="bento-card card-2 black">
+                <span class="metric">50+</span>
+                <span class="metric-label">Engagements</span>
+            </div>
+
+            <div class="bento-card card-3 gray-medium">
+                <span class="metric">3x</span>
+                <span class="metric-label">Average ROI</span>
+            </div>
+
+            <div class="bento-card card-4 gray-dark" data-label="Our belief">
+                <p class="card-text">AI doesn't replace thinking. It changes what's possible to think about.</p>
+            </div>
+
+            <div class="bento-card card-5 gray-mid">
+                <div class="service-list">
+                    <div class="service-item">
+                        <span class="service-name">Strategy</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Prompt Design</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Implementation</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Training</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card card-6 white">
+                <span class="metric">98%</span>
+                <span class="metric-label">Would Bang</span>
+            </div>
+
+            <div class="bento-card card-7 black">
+                <span class="cta-text">Let's talk</span>
+                <span class="cta-arrow">&darr;</span>
+            </div>
+        </section>
+
+        <section class="statement">
+            <p>Not another Biatch vendor.<br>A thinking partner.</p>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="contact-inner">
+                <div class="contact-text">
+                    <h2>Start a conversation</h2>
+                    <p class="contact-email">hello@promptadvisers.com</p>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="What are you working on?" rows="3"></textarea>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>&copy; 2025 Prompt Advisers</span>
+    </footer>
+
+    <script>
+        // Cursor glow effect - follows mouse with smooth interpolation
+        const cursorGlow = document.getElementById('cursorGlow');
+        let mouseX = 0, mouseY = 0;
+        let glowX = 0, glowY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateGlow() {
+            // Smooth interpolation for liquid-like movement
+            glowX += (mouseX - glowX) * 0.08;
+            glowY += (mouseY - glowY) * 0.08;
+
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+
+            requestAnimationFrame(animateGlow);
+        }
+        animateGlow();
+
+        // Intersection Observer for scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all bento cards
+        document.querySelectorAll('.bento-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Smooth scroll for CTA card
+        document.querySelector('.card-7')?.addEventListener('click', () => {
+            document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Magnetic button effect for nav link
+        const navLink = document.querySelector('.nav-link');
+        if (navLink) {
+            navLink.addEventListener('mousemove', (e) => {
+                const rect = navLink.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                navLink.style.transform = `scale(1.02) translate(${x * 0.1}px, ${y * 0.1}px)`;
+            });
+
+            navLink.addEventListener('mouseleave', () => {
+                navLink.style.transform = 'scale(1) translate(0, 0)';
+            });
+        }
+
+        // Parallax effect on hero gradient orbs
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                const moveX = (e.clientX - window.innerWidth / 2) * 0.02;
+                const moveY = (e.clientY - window.innerHeight / 2) * 0.02;
+                hero.style.setProperty('--parallax-x', moveX + 'px');
+                hero.style.setProperty('--parallax-y', moveY + 'px');
+            }
+        });
+    </script>
+</body>
+</html>

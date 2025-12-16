@@ -1,0 +1,1147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #000000;
+    --bg-primary: #050508;
+    --bg-secondary: #0a0a0f;
+    --white: #ffffff;
+    --gray-50: #fafafa;
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-300: #d4d4d4;
+    --gray-400: #a3a3a3;
+    --gray-500: #737373;
+    --gray-600: #525252;
+    --gray-700: #404040;
+    --gray-800: #1a1a1f;
+    --gray-900: #0f0f12;
+    --radius: 28px;
+    --radius-sm: 18px;
+    --radius-xs: 12px;
+
+    /* 2025 Liquid Glass inspired accent colors */
+    --accent-blue: #3b82f6;
+    --accent-indigo: #6366f1;
+    --accent-violet: #8b5cf6;
+    --accent-purple: #a855f7;
+    --accent-pink: #ec4899;
+    --accent-cyan: #06b6d4;
+    --accent-teal: #14b8a6;
+
+    /* Glass effect variables */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: 20px;
+
+    /* Glow effects */
+    --glow-primary: rgba(99, 102, 241, 0.4);
+    --glow-secondary: rgba(168, 85, 247, 0.3);
+    --glow-accent: rgba(236, 72, 153, 0.3);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   LIQUID GLASS BACKGROUND SYSTEM
+   ============================================ */
+
+/* Ambient gradient orbs - more dynamic in 2025 */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(
+        ellipse 60% 60% at 30% 40%,
+        rgba(99, 102, 241, 0.15) 0%,
+        rgba(139, 92, 246, 0.08) 40%,
+        transparent 70%
+    );
+    filter: blur(60px);
+    animation: orbFloat1 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(
+        ellipse 50% 50% at 70% 60%,
+        rgba(236, 72, 153, 0.12) 0%,
+        rgba(168, 85, 247, 0.06) 50%,
+        transparent 70%
+    );
+    filter: blur(80px);
+    animation: orbFloat2 25s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes orbFloat1 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.8;
+    }
+    33% {
+        transform: translate(5%, 8%) scale(1.1);
+        opacity: 1;
+    }
+    66% {
+        transform: translate(-3%, -5%) scale(0.95);
+        opacity: 0.7;
+    }
+}
+
+@keyframes orbFloat2 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(-8%, -5%) scale(1.15) rotate(10deg);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   LIQUID GLASS NAVIGATION
+   ============================================ */
+
+nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 100px;
+    z-index: 100;
+    width: calc(100% - 48px);
+    max-width: 560px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+nav:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 60px rgba(99, 102, 241, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.wordmark {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    background: linear-gradient(135deg, var(--white) 0%, rgba(255, 255, 255, 0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-link {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 100px;
+}
+
+.nav-link:hover {
+    color: var(--white);
+    border-color: transparent;
+    transform: scale(1.02);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+}
+
+.nav-link:hover::before {
+    opacity: 1;
+}
+
+.nav-link span {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   HERO SECTION - LIQUID GLASS STYLE
+   ============================================ */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 48px 120px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 11vw, 8rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    text-align: center;
+    line-height: 1.02;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: heroReveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.98);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.highlight {
+    background: linear-gradient(
+        135deg,
+        var(--accent-blue) 0%,
+        var(--accent-indigo) 25%,
+        var(--accent-violet) 50%,
+        var(--accent-purple) 75%,
+        var(--accent-pink) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: italic;
+    background-size: 300% 300%;
+    animation: liquidGradient 8s ease-in-out infinite;
+    position: relative;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-indigo), var(--accent-pink));
+    border-radius: 2px;
+    opacity: 0.6;
+    animation: underlineGlow 3s ease-in-out infinite;
+}
+
+@keyframes liquidGradient {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 50% 100%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 0%; }
+}
+
+@keyframes underlineGlow {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scaleX(0.9);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scaleX(1);
+    }
+}
+
+/* ============================================
+   BENTO GRID 2.0 - LIQUID GLASS CARDS
+   ============================================ */
+
+.bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 220px);
+    gap: 16px;
+    padding: 0 48px 160px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.bento-card {
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    /* Liquid glass base effect */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.03) 0%,
+        rgba(255, 255, 255, 0.01) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    /* Initial animation state */
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* Staggered entrance animations */
+.bento-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-1 { animation: cardReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards; }
+.card-2 { animation: cardReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards; }
+.card-3 { animation: cardReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards; }
+.card-4 { animation: cardReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.35s forwards; }
+.card-5 { animation: cardReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.45s forwards; }
+.card-6 { animation: cardReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards; }
+.card-7 { animation: cardReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.55s forwards; }
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Liquid glass shine effect on hover */
+.bento-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.05),
+        transparent
+    );
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.bento-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.bento-card:hover::before {
+    left: 100%;
+}
+
+.bento-card:hover::after {
+    opacity: 1;
+}
+
+.bento-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(99, 102, 241, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Grid positions */
+.card-1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+.card-2 { grid-column: 3; grid-row: 1; }
+.card-3 { grid-column: 4; grid-row: 1; }
+.card-4 { grid-column: 3 / 5; grid-row: 2; }
+.card-5 { grid-column: 1; grid-row: 3; }
+.card-6 { grid-column: 2; grid-row: 3; }
+.card-7 { grid-column: 3 / 5; grid-row: 3; }
+
+/* ============================================
+   LIQUID GLASS CARD VARIANTS
+   ============================================ */
+
+.black {
+    background: linear-gradient(
+        145deg,
+        rgba(15, 15, 20, 0.9) 0%,
+        rgba(5, 5, 10, 0.95) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.04);
+}
+
+.gray-dark {
+    background: linear-gradient(
+        145deg,
+        rgba(25, 25, 35, 0.8) 0%,
+        rgba(15, 15, 22, 0.9) 100%
+    );
+}
+
+.gray-mid {
+    background: linear-gradient(
+        145deg,
+        rgba(35, 35, 45, 0.7) 0%,
+        rgba(25, 25, 35, 0.8) 100%
+    );
+}
+
+.gray-medium {
+    background: linear-gradient(
+        145deg,
+        rgba(30, 30, 40, 0.75) 0%,
+        rgba(20, 20, 30, 0.85) 100%
+    );
+}
+
+/* Featured card with gradient glow */
+.gray-light {
+    background: linear-gradient(
+        145deg,
+        rgba(99, 102, 241, 0.08) 0%,
+        rgba(139, 92, 246, 0.04) 50%,
+        rgba(168, 85, 247, 0.02) 100%
+    );
+    border-color: rgba(99, 102, 241, 0.15);
+    box-shadow:
+        0 0 40px rgba(99, 102, 241, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.gray-light:hover {
+    border-color: rgba(99, 102, 241, 0.25);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 0 80px rgba(99, 102, 241, 0.12);
+}
+
+.white {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Accent gradient cards with glow */
+.card-2 {
+    background: linear-gradient(
+        135deg,
+        var(--accent-indigo) 0%,
+        var(--accent-violet) 100%
+    );
+    border: none;
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.2);
+}
+
+.card-2:hover {
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 0 80px rgba(99, 102, 241, 0.4),
+        0 0 120px rgba(139, 92, 246, 0.2);
+    transform: translateY(-12px) scale(1.03);
+}
+
+.card-3 {
+    background: linear-gradient(
+        135deg,
+        var(--accent-teal) 0%,
+        var(--accent-cyan) 100%
+    );
+    border: none;
+    box-shadow: 0 0 40px rgba(20, 184, 166, 0.2);
+}
+
+.card-3:hover {
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 0 80px rgba(20, 184, 166, 0.4),
+        0 0 120px rgba(6, 182, 212, 0.2);
+    transform: translateY(-12px) scale(1.03);
+}
+
+/* ============================================
+   CARD CONTENT STYLING
+   ============================================ */
+
+/* Labels with subtle animation */
+.bento-card[data-label]::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 28px;
+    left: 32px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    transition: all 0.3s ease;
+}
+
+.bento-card:hover[data-label]::after {
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.22em;
+}
+
+.gray-light[data-label]::after {
+    color: var(--accent-violet);
+}
+
+.gray-light:hover[data-label]::after {
+    color: var(--accent-purple);
+}
+
+/* Card text */
+.card-text {
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card-1 .card-text {
+    font-size: 1.65rem;
+    max-width: 92%;
+    line-height: 1.4;
+}
+
+/* Metrics with number animation effect */
+.metric {
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 8px;
+    background: linear-gradient(180deg, var(--white) 0%, rgba(255, 255, 255, 0.8) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.7;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* Services list with hover micro-interactions */
+.service-list {
+    width: 100%;
+}
+
+.service-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.service-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-indigo), transparent);
+    transition: width 0.3s ease;
+    transform: translateY(-50%);
+}
+
+.service-item:last-child {
+    border-bottom: none;
+}
+
+.service-item:hover {
+    padding-left: 16px;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.service-item:hover::before {
+    width: 8px;
+}
+
+.service-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.3s ease;
+}
+
+.service-item:hover .service-name {
+    color: var(--white);
+}
+
+/* ============================================
+   CTA CARD - LIQUID GLASS BUTTON
+   ============================================ */
+
+.card-7 {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    background: linear-gradient(
+        135deg,
+        var(--accent-pink) 0%,
+        var(--accent-purple) 50%,
+        var(--accent-violet) 100%
+    );
+    border: none;
+    box-shadow: 0 0 50px rgba(236, 72, 153, 0.25);
+    position: relative;
+}
+
+.card-7::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: inherit;
+}
+
+.card-7:hover::before {
+    opacity: 1;
+}
+
+.card-7:hover {
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 0 100px rgba(236, 72, 153, 0.4),
+        0 0 150px rgba(168, 85, 247, 0.2);
+    transform: translateY(-12px) scale(1.03);
+}
+
+.cta-text {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.cta-arrow {
+    font-size: 1.8rem;
+    animation: floatBounce 2.5s ease-in-out infinite;
+}
+
+@keyframes floatBounce {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(10px);
+        opacity: 0.7;
+    }
+}
+
+/* ============================================
+   STATEMENT SECTION - LIQUID GLASS
+   ============================================ */
+
+.statement {
+    padding: 200px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.statement::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(
+        circle,
+        rgba(139, 92, 246, 0.08) 0%,
+        rgba(168, 85, 247, 0.04) 30%,
+        transparent 60%
+    );
+    filter: blur(40px);
+    pointer-events: none;
+    animation: pulseGlow 8s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 1;
+    }
+}
+
+.statement p {
+    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    color: var(--gray-500);
+    position: relative;
+    z-index: 1;
+    transition: color 0.5s ease;
+}
+
+.statement:hover p {
+    color: var(--gray-400);
+}
+
+/* ============================================
+   CONTACT SECTION - LIQUID GLASS FORM
+   ============================================ */
+
+.contact {
+    background: linear-gradient(
+        180deg,
+        var(--bg-primary) 0%,
+        var(--bg-secondary) 50%,
+        var(--gray-900) 100%
+    );
+    padding: 160px 48px;
+    position: relative;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 20%,
+        rgba(99, 102, 241, 0.2) 50%,
+        rgba(255, 255, 255, 0.08) 80%,
+        transparent 100%
+    );
+}
+
+.contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: start;
+}
+
+.contact-text h2 {
+    font-size: 3.5rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    margin-bottom: 24px;
+    background: linear-gradient(
+        135deg,
+        var(--white) 0%,
+        rgba(255, 255, 255, 0.7) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.contact-email {
+    font-size: 1.2rem;
+    color: var(--gray-500);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: inline-block;
+}
+
+.contact-email::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-indigo), var(--accent-pink));
+    transition: width 0.4s ease;
+}
+
+.contact-email:hover {
+    color: var(--accent-indigo);
+}
+
+.contact-email:hover::after {
+    width: 100%;
+}
+
+/* Liquid Glass Form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 20px 26px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--white);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--gray-600);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(99, 102, 241, 0.03);
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.1),
+        0 0 30px rgba(99, 102, 241, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.contact-form button {
+    padding: 20px 48px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    background: linear-gradient(
+        135deg,
+        var(--accent-indigo) 0%,
+        var(--accent-violet) 100%
+    );
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    align-self: flex-start;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+}
+
+.contact-form button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.6s ease;
+}
+
+.contact-form button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.contact-form button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+        0 15px 40px rgba(99, 102, 241, 0.4),
+        0 0 60px rgba(139, 92, 246, 0.2);
+}
+
+.contact-form button:hover::before {
+    left: 100%;
+}
+
+.contact-form button:hover::after {
+    opacity: 1;
+}
+
+.contact-form button:active {
+    transform: translateY(-2px) scale(1);
+}
+
+/* ============================================
+   FOOTER - MINIMAL LIQUID GLASS
+   ============================================ */
+
+footer {
+    padding: 56px 48px;
+    text-align: center;
+    background: var(--gray-900);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(99, 102, 241, 0.3),
+        transparent
+    );
+}
+
+footer span {
+    font-size: 0.8rem;
+    color: var(--gray-600);
+    letter-spacing: 0.02em;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .bento {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(5, 200px);
+    }
+    .card-1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .card-2 { grid-column: 1; grid-row: 3; }
+    .card-3 { grid-column: 2; grid-row: 3; }
+    .card-4 { grid-column: 1 / 3; grid-row: 4; }
+    .card-5 { grid-column: 1; grid-row: 5; }
+    .card-6 { grid-column: 2; grid-row: 5; }
+    .card-7 { grid-column: 1 / 3; grid-row: 6; }
+}
+
+@media (max-width: 768px) {
+    nav {
+        top: 16px;
+        padding: 12px 20px;
+        width: calc(100% - 32px);
+    }
+
+    .hero {
+        padding: 160px 24px 100px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 13vw, 4.5rem);
+    }
+
+    .bento {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        padding: 0 20px 100px;
+        gap: 14px;
+    }
+
+    .card-1, .card-2, .card-3, .card-4, .card-5, .card-6, .card-7 {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .card-1 {
+        min-height: 340px;
+    }
+
+    .bento-card {
+        min-height: 190px;
+        padding: 28px;
+    }
+
+    .bento-card[data-label]::after {
+        top: 24px;
+        left: 28px;
+    }
+
+    .statement {
+        padding: 120px 24px;
+    }
+
+    .contact {
+        padding: 100px 20px;
+    }
+
+    .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .contact-text h2 {
+        font-size: 2.4rem;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   SCROLL-TRIGGERED ANIMATIONS (CSS only fallback)
+   ============================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+    .bento-card {
+        transition:
+            transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 0.5s ease,
+            box-shadow 0.5s ease,
+            border-color 0.5s ease;
+    }
+}
+
+/* ============================================
+   CUSTOM CURSOR GLOW EFFECT (requires JS)
+   ============================================ */
+
+.cursor-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.08) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+body:hover .cursor-glow {
+    opacity: 1;
+}
+
+/* ============================================
+   SELECTION STYLING
+   ============================================ */
+
+::selection {
+    background: rgba(99, 102, 241, 0.3);
+    color: var(--white);
+}
+
+::-moz-selection {
+    background: rgba(99, 102, 241, 0.3);
+    color: var(--white);
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
